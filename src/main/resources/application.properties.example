@@ -1,0 +1,33 @@
+# ===== Application =====
+spring.application.name=TaskMaster
+
+# ===== Database Configuration =====
+# PostgreSQL connection settings - change these to match your local setup
+spring.datasource.url=jdbc:postgresql://localhost:5432/taskmaster_db
+spring.datasource.username=your_db_username
+spring.datasource.password=your_db_password
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# ===== JPA / Hibernate =====
+# "update" auto-creates/alters tables based on entity changes (dev only)
+# In production, use "validate" + Flyway/Liquibase migrations
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+# ===== JWT Configuration =====
+# Secret key for signing JWT tokens (use env variable in production)
+app.jwt.secret=your_jwt_secret_key_here
+# Token validity: 24 hours in milliseconds
+app.jwt.expiration-ms=86400000
+
+# ===== File Upload Configuration =====
+# Max file size for attachments
+spring.servlet.multipart.max-file-size=10MB
+spring.servlet.multipart.max-request-size=10MB
+# Directory to store uploaded files
+app.upload.dir=./uploads
+
+# ===== Server =====
+server.port=8080

@@ -1,0 +1,43 @@
+name: CI
+
+# Runs on every push to master and every pull request targeting master,
+# so a broken build is caught before it merges rather than after.
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          # Caches ~/.m2/repository keyed on pom.xml so dependency resolution
+          # doesn't re-download the internet on every run.
+          cache: 'maven'
+
+      - name: Make Maven wrapper executable
+        run: chmod +x ./mvnw
+
+      - name: Build and run tests
+        # The full test suite (unit + integration) runs against an in-memory H2
+        # database (see src/test/resources/application-test.properties), so no
+        # Postgres service container or Docker is needed here at all.
+        run: ./mvnw --batch-mode clean verify
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          retention-days: 7

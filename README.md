@@ -1,5 +1,7 @@
 # TaskMaster - Task Tracking & Management API
 
+[![CI](https://github.com/RiteshBhardwaj999/TaskMaster/actions/workflows/ci.yml/badge.svg)](https://github.com/RiteshBhardwaj999/TaskMaster/actions/workflows/ci.yml)
+
 A backend REST API for task tracking and team collaboration, built with **Java 21** and **Spring Boot 4.1.0**.
 
 ## Features
@@ -21,13 +23,16 @@ A backend REST API for task tracking and team collaboration, built with **Java 2
 | Authentication  | Spring Security + JWT (jjwt)      |
 | Real-Time       | WebSocket + STOMP + SockJS        |
 | Validation      | Jakarta Bean Validation           |
+| API Docs        | springdoc-openapi (Swagger UI)     |
+| Testing         | JUnit 5, Mockito, H2 (in-memory)   |
+| CI              | GitHub Actions                    |
 | Build Tool      | Maven                             |
 
 ## Project Structure
 
 ```
 src/main/java/com/example/taskmaster/
-├── config/           # WebSocket configuration
+├── config/           # WebSocket + OpenAPI/Swagger configuration
 ├── controller/       # REST API endpoints
 ├── dto/              # Data Transfer Objects (request/response)
 ├── entity/           # JPA entities (database models)
@@ -76,6 +81,26 @@ spring.datasource.password=your_password
 ```
 
 The API starts at `http://localhost:8080`.
+
+### 4. Explore the API with Swagger UI
+
+Once the app is running, open **http://localhost:8080/swagger-ui/index.html** in a browser.
+Every endpoint below is documented there and can be called directly from the page —
+click **Authorize**, paste a JWT (obtained from `/api/auth/login`), and try any protected
+endpoint without needing Postman or curl. The raw OpenAPI spec is served at
+`http://localhost:8080/v3/api-docs`.
+
+## Running the Tests
+
+```bash
+./mvnw clean test
+```
+
+The full suite (unit tests for `AuthService`/`TaskService` plus an end-to-end
+`AuthIntegrationTest` that exercises the real HTTP → Security → Service → JPA stack)
+runs against an **in-memory H2 database** — no PostgreSQL instance, Docker, or network
+access is required. This is also what runs in CI (see the badge above) on every push
+and pull request against `master`.
 
 ## API Endpoints
 

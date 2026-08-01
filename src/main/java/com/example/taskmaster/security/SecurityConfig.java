@@ -59,6 +59,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
                 // WebSocket endpoint must be accessible
                 .requestMatchers("/ws/**").permitAll()
+                // Swagger UI + generated OpenAPI spec — public so the API is browsable without a token first
+                .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 // Everything else requires authentication
                 .anyRequest().authenticated()
             );
